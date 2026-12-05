@@ -181,52 +181,9 @@ body.village::after { content: ""; position: fixed; top: 96px; right: 6%; width:
 .learn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 26px; padding: 14px 26px 90px; max-width: 1100px; margin: 0 auto; }
 .path-col { width: 100%; max-width: 440px; margin: 0 auto; }
 
-/* each unit = a place in the village */
-.scene { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 30px 10px 14px; padding: 16px 22px; border-radius: 26px; color: #fff;
-  background: radial-gradient(circle at 10px 10px, rgba(255, 255, 255, .22) 3px, transparent 4px) 0 0 / 22px 22px,
-              linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 68%, #000));
-  outline: 3px dashed var(--c); outline-offset: 5px; }
-.scene b { font-family: var(--font-title); font-size: 26px; display: block; line-height: 1.15; }
-.scene span { font-size: 14.5px; opacity: .95; }
-.scene-art { font-size: 34px; letter-spacing: 4px; white-space: nowrap; }
-
-/* the river with the steps on it */
-.river { position: relative; width: min(360px, 100%); margin: 0 auto; }
-.river-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.river-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.river-bank { stroke: #F2DDA6; stroke-width: 84px; }
-.river-water { stroke: #8DD3F5; stroke-width: 66px; }
-.river-ripple { stroke: #fff; stroke-width: 3px; stroke-dasharray: 2 16; opacity: .9; animation: flow 3s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -54; } }
-.step-wrap { position: absolute; transform: translate(-50%, -50%); }
-
-/* lily-pad steps */
-.pad { position: relative; width: 78px; height: 70px; border: 0; font-size: 32px; cursor: pointer; color: #fff; transition: transform .1s;
-  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
-  background: radial-gradient(circle at 35% 28%, #A9E6A3, #4FB86B); box-shadow: 0 7px 0 #2E8A4B; }
-.pad:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
-.pad.done { background: radial-gradient(circle at 35% 28%, #FFC2D6, #FF7FA8); box-shadow: 0 7px 0 #D9527F; }
-.pad.current { width: 94px; height: 86px; font-size: 42px; background: radial-gradient(circle at 35% 28%, #FFE88A, #FFB830); box-shadow: 0 8px 0 #D08A00; animation: bob 2s ease-in-out infinite; }
-.pad.current::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 4px solid #fff; animation: ripple 2.2s ease-out infinite; }
-.pad.locked { background: radial-gradient(circle at 35% 28%, #DDE8DE, #A3BDA8); box-shadow: 0 7px 0 #7C9A82; }
-.pad.chest { border-radius: 30% 30% 46% 46% / 26% 26% 62% 62%; background: radial-gradient(circle at 35% 28%, #F6B08A, #D9703F); box-shadow: 0 7px 0 #A8502A; }
-.pad.chest.current { background: radial-gradient(circle at 35% 28%, #FFE88A, #FFB830); box-shadow: 0 8px 0 #D08A00; }
-.pad.chest.locked { background: radial-gradient(circle at 35% 28%, #DDE8DE, #A3BDA8); box-shadow: 0 7px 0 #7C9A82; filter: grayscale(.4); }
-.pad.shake { animation: shake .4s; }
+/* The path, chapter banners, steps and bondhu walker are styled in css/village.css (student page only). */
 @keyframes bob { 50% { transform: translateY(-6px); } }
-@keyframes ripple { from { transform: scale(.85); opacity: .95; } to { transform: scale(1.55); opacity: 0; } }
 @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
-
-.start-bubble { position: absolute; left: 50%; top: -80px; transform: translateX(-50%); background: var(--coral); color: #fff; font-family: var(--font-title); font-weight: 800;
-  padding: 4px 18px; border-radius: 99px; white-space: nowrap; box-shadow: 0 4px 0 var(--coral-d); animation: hop 1.4s ease-in-out infinite; }
-.start-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; background: var(--coral); transform: translateX(-50%) rotate(45deg); }
-@keyframes hop { 50% { transform: translateX(-50%) translateY(-6px); } }
-
-/* the bondhu rows a little boat beside the current step */
-.boat { position: absolute; top: -36px; width: 86px; height: 104px; animation: bob 2.4s ease-in-out infinite; }
-.boat.right { left: 68px; } .boat.left { right: 68px; }
-.boat .bondhu { height: calc(100% - 10px); }
-.boat::after { content: ""; position: absolute; left: -10px; right: -10px; bottom: 0; height: 20px; background: #C9824B; border-bottom: 4px solid #9C5E2E; border-radius: 6px 6px 44px 44px / 6px 6px 26px 26px; }
 
 /* right-hand cards */
 .right-col { position: sticky; top: 92px; align-self: start; }
@@ -429,7 +386,6 @@ body.village::after { content: ""; position: fixed; top: 96px; right: 6%; width:
   body { font-size: 17px; }
   .bubble { display: none; }
   .report-head { flex-direction: column; text-align: center; }
-  .boat { width: 72px; height: 90px; } .boat.right { left: 60px; } .boat.left { right: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
@@ -464,8 +420,3 @@ html.fancy-cursor input, html.fancy-cursor textarea { cursor: text !important; }
 @media (prefers-reduced-motion: reduce) {
   .cursor.hover .cursor-star { animation: none; }
 }
-
-/* ---------- 13. Step labels on the ladder ---------- */
-.pad-label { position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%); white-space: nowrap; font-family: var(--font-title); font-weight: 700; font-size: 14.5px;
-             background: rgba(255, 255, 255, .92); border-radius: 99px; padding: 0 12px; border: 2px solid var(--line); pointer-events: none; }
-.step-wrap:has(.pad.locked) .pad-label { opacity: .6; }
