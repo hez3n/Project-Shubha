@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — আমার শেখার পথ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="village">
+  <div class="demo-ribbon">🎨 ডেমো মকআপ — নমুনা তথ্য · <em>Static UI mockup</em></div>
+
+  <div class="app">
+    <header class="topnav" id="topnav"></header>
+
+    <div class="app-main">
+      <div class="learn-layout">
+
+        <!-- The learning ladder: a winding river through the village -->
+        <section class="path-col" id="pathCol" aria-label="শেখার পথ"></section>
+
+        <!-- Right side widgets -->
+        <aside class="right-col">
+
+          <div class="card widget buddy-card" id="buddyCard"></div>
+
+          <div class="card widget word-card kantha">
+            <p class="eyebrow">✨ আজকের নতুন শব্দ</p>
+            <div class="word-big" id="wordBig">—</div>
+            <p class="word-parts" id="wordParts"></p>
+            <p class="word-meaning" id="wordMeaning"></p>
+            <p class="word-example" id="wordExample"></p>
+            <button class="btn btn-sm btn-ghost" id="nextWord">🔄 আরেকটা শব্দ</button>
+          </div>
+
+          <div class="card widget quest" id="questCard"></div>
+
+          <div class="card widget letter" id="teacherCard"></div>
+
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
