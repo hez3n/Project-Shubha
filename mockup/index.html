@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা (Shubha) — স্বাগতম</title>
+  <meta name="description" content="Shubha: Bangla reading fluency app for primary schools. Static UI mockup.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="welcome-body">
+
+  <div class="demo-ribbon">🎨 ডেমো মকআপ — আসল অ্যাকাউন্ট বা সার্ভার নেই · <em>Static UI mockup, sample data only</em></div>
+
+  <main class="welcome">
+
+    <!-- Left: brand + animal friends -->
+    <section class="welcome-art">
+      <a class="logo big" href="index.html">শুভা<small>Shubha</small></a>
+      <h1>পড়তে শেখা<br><span class="rainbow">এখন মজার খেলা!</span></h1>
+      <p class="lead">নিজের প্রাণী-বন্ধু বানাও, গল্প জোরে পড়ো, কয়েন জেতো আর বন্ধুকে সাজাও।</p>
+      <div class="parade" id="parade"></div>
+    </section>
+
+    <!-- Right: login card -->
+    <section class="login-card card">
+      <div class="role-tabs" role="tablist">
+        <button class="role-tab active" data-role="student" role="tab">🧒 শিক্ষার্থী</button>
+        <button class="role-tab" data-role="teacher" role="tab">🧑‍🏫 শিক্ষক</button>
+      </div>
+
+      <h2 id="loginTitle">শিক্ষার্থী লগইন</h2>
+
+      <form id="loginForm">
+        <label>ইউজারনেম
+          <input type="text" id="username" placeholder="যেমন: arif3" autocomplete="off">
+        </label>
+        <label>পাসওয়ার্ড
+          <input type="password" id="password" placeholder="••••••" autocomplete="off">
+        </label>
+        <button class="btn btn-grass btn-block" type="submit">লগইন</button>
+      </form>
+
+      <p class="center small" id="signupLine">
+        নতুন? <a class="text-link" href="signup.html">অ্যাকাউন্ট খোলো ও বন্ধু বানাও 🎨</a>
+      </p>
+
+      <div class="divider"><span>অথবা ডেমো দেখো</span></div>
+      <div class="demo-btns">
+        <button class="btn btn-sun" id="demoStudent">▶ শিক্ষার্থী হিসেবে</button>
+        <button class="btn btn-sky" id="demoTeacher">▶ শিক্ষক হিসেবে</button>
+      </div>
+      <p class="center small muted">কিছু লিখলেও চলবে — এটা শুধু মকআপ, কোনো তথ্য জমা হয় না।</p>
+      <button class="link-btn center-btn" id="resetBtn">🔄 ডেমো রিসেট</button>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
