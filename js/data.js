@@ -81,71 +81,71 @@ const ERR_TYPES = {
 
 // ---- Reading passages (original text written for this mockup) ----
 // Each ladder step is one passage the student reads aloud. For the mockup, the
-// "result" of each reading is pre-written: marks = { wordNumber: [status, heard, errorType] }
+// "result" of each reading is pre-written. Nothing is calculated here; real scoring is built later.
+//   result = the numbers shown on the report (WCPM, accuracy, words correct, stars, coin reward)
+//   marks  = { wordNumber: [status, heard, errorType] }
 //   status: wrong | skip | hes (hesitated) | check (teacher should listen). Unmarked words are correct.
-//   seconds = how long the (pretend) reading took, used to work out WCPM.
-function makePassage(title, emoji, level, seconds, text, marks) {
+function makePassage(title, emoji, level, result, text, marks) {
   const words = text.split(" ").map((word, i) => {
     const [status, heard, type] = marks[i] || ["ok", word, ""];
     return { word, status, heard, type };
   });
-  return { title, emoji, level, seconds, words };
+  return { title, emoji, level, result, words };
 }
 
 const PASSAGES = [
-  makePassage("পুকুরের মাছ", "🐟", 1, 20,
+  makePassage("পুকুরের মাছ", "🐟", 1,
+    { wcpm: 36, accuracy: 92, correct: 12, total: 13, stars: 4, coins: 25 },
     "পুকুরে একটা মাছ আছে। মাছটা ছোট। মাছটা জলে সাঁতার কাটে। আমি মাছটাকে ভালোবাসি।",
     { 8: ["hes", "সাঁ…তার", "hes"], 11: ["wrong", "মাছটা", "kar"] }),
 
-  makePassage("হাঁসের ছানা", "🦆", 1, 22,
+  makePassage("হাঁসের ছানা", "🦆", 1,
+    { wcpm: 35, accuracy: 93, correct: 13, total: 14, stars: 4, coins: 25 },
     "মা হাঁসের সাথে ছানারা পুকুরে নামে। ছানারা ছোট ছোট। তারা প্যাঁক প্যাঁক করে ডাকে।",
     { 1: ["wrong", "হাসের", "kar"], 11: ["hes", "প্যাঁ…ক", "hes"] }),
 
-  makePassage("রিমি আর লাল ঘুড়ি", "🪁", 2, 42,
+  makePassage("রিমি আর লাল ঘুড়ি", "🪁", 2,
+    { wcpm: 36, accuracy: 86, correct: 25, total: 29, stars: 3, coins: 20 },
     "রিমি আর তার ছোট ভাই টুটুল সকালে মাঠে গেল। মাঠে একটা লাল ঘুড়ি উড়ছিল। টুটুল হাত তুলে বলল, “আপু, ঘুড়িটা কত উঁচুতে!” রিমি হেসে বলল, “চলো, আমরাও ঘুড়ি ওড়াই।”",
     { 6: ["wrong", "সকাল", "kar"], 12: ["wrong", "ঘুরি", "look"], 15: ["skip", "", "skip"],
       19: ["check", "ঘুরিটা?", "check"], 21: ["wrong", "উচুতে", "kar"], 26: ["hes", "আ…মরাও", "hes"] }),
 
-  makePassage("ধানক্ষেতে সকাল", "🌾", 2, 26,
+  makePassage("ধানক্ষেতে সকাল", "🌾", 2,
+    { wcpm: 32, accuracy: 88, correct: 14, total: 16, stars: 3, coins: 20 },
     "ভোর হলে কৃষক ধানক্ষেতে যান। সোনালি ধান বাতাসে দোলে। পাখিরা গান গায়। কৃষকের মুখে হাসি ফোটে।",
     { 2: ["wrong", "কৃসক", "conj"], 3: ["hes", "ধান…ক্ষেতে", "hes"], 5: ["wrong", "সোনালী", "kar"], 12: ["check", "কৃষকের?", "check"] }),
 
-  makePassage("বৃষ্টির দিনে", "🌧️", 2, 28,
+  makePassage("বৃষ্টির দিনে", "🌧️", 2,
+    { wcpm: 34, accuracy: 89, correct: 16, total: 18, stars: 3, coins: 20 },
     "আজ সারাদিন বৃষ্টি হচ্ছে। আকাশ কালো মেঘে ঢাকা। আমি জানালার পাশে বসে আছি। টিনের চালে ঝমঝম শব্দ হচ্ছে।",
     { 2: ["wrong", "বিষ্টি", "conj"], 10: ["skip", "", "skip"], 15: ["hes", "ঝম…ঝম", "hes"], 16: ["check", "সব্দ?", "check"] }),
 
-  makePassage("মাঝি ভাইয়ের নৌকা", "⛵", 3, 34,
+  makePassage("মাঝি ভাইয়ের নৌকা", "⛵", 3,
+    { wcpm: 37, accuracy: 91, correct: 21, total: 23, stars: 4, coins: 25 },
     "নদীর ঘাটে মাঝি ভাইয়ের নৌকা বাঁধা আছে। সকালে সে যাত্রী নিয়ে নদী পার হয়। স্রোতের টানে নৌকা দুলতে থাকে। সন্ধ্যায় মাঝি ঘরে ফেরে।",
     { 4: ["wrong", "নোকা", "kar"], 9: ["hes", "যা…ত্রী", "hes"], 14: ["wrong", "সোতের", "conj"], 19: ["check", "সন্ধায়?", "check"] }),
 
-  makePassage("নদীর ওপারে", "🏞️", 3, 36,
+  makePassage("নদীর ওপারে", "🏞️", 3,
+    { wcpm: 30, accuracy: 86, correct: 18, total: 21, stars: 3, coins: 20 },
     "নদীর ওপারে একটা ছোট্ট গ্রাম আছে। সেখানে সবুজ মাঠ আর বড় বড় গাছ। রাখাল ছেলেরা গরু চরায়। বিকেলে তারা বাঁশি বাজায়।",
     { 3: ["wrong", "ছোট", "conj"], 4: ["hes", "গ…রাম", "hes"], 10: ["wrong", "বর", "look"], 16: ["check", "চরায়?", "check"], 19: ["wrong", "বাশি", "kar"] }),
 
-  makePassage("আমবাগানের দুপুর", "🥭", 4, 22,
+  makePassage("আমবাগানের দুপুর", "🥭", 4,
+    { wcpm: 44, accuracy: 84, correct: 16, total: 19, stars: 2, coins: 15 },
     "গ্রীষ্মের দুপুরে আমবাগানে ঠান্ডা ছায়া থাকে। গাছে গাছে পাকা আম ঝুলছে। ছেলেমেয়েরা আম কুড়াতে আসে। সবাই মিলে আনন্দে হাসে।",
     { 0: ["wrong", "গ্রিস্মের", "conj"], 3: ["hes", "ঠান…ডা", "hes"], 11: ["check", "ছেলেমেয়েরা?", "check"],
       13: ["wrong", "কুরাতে", "look"], 17: ["wrong", "আনদে", "conj"] }),
 
-  makePassage("বন্ধুর জন্মদিন", "🎂", 4, 30,
+  makePassage("বন্ধুর জন্মদিন", "🎂", 4,
+    { wcpm: 38, accuracy: 86, correct: 19, total: 22, stars: 3, coins: 20 },
     "আজ আমার বন্ধু সুমির জন্মদিন। আমরা সবাই তার বাড়িতে গেলাম। সুমি কেক কাটল আর আমরা হাততালি দিলাম। সে আমাদের সবাইকে মিষ্টি খাওয়াল।",
     { 2: ["hes", "ব…ন্ধু", "hes"], 4: ["wrong", "জনদিন", "conj"], 8: ["wrong", "বারিতে", "look"], 15: ["check", "হাততালী?", "check"], 20: ["wrong", "মিস্টি", "conj"] }),
 
-  makePassage("আমাদের বিদ্যালয়", "🏫", 5, 28,
+  makePassage("আমাদের বিদ্যালয়", "🏫", 5,
+    { wcpm: 47, accuracy: 88, correct: 22, total: 25, stars: 3, coins: 20 },
     "আমাদের বিদ্যালয়ের সামনে একটা বিশাল বটগাছ আছে। প্রতিদিন সকালে আমরা সেখানে সারি বেঁধে দাঁড়াই এবং জাতীয় সংগীত গাই। তারপর শিক্ষকরা আমাদের নতুন নতুন কথা শেখান।",
     { 1: ["hes", "বিদ্যা…লয়ের", "hes"], 7: ["wrong", "পরতিদিন", "conj"], 12: ["wrong", "বেধে", "kar"], 16: ["check", "সঙ্গীত?", "check"], 19: ["wrong", "শিক্কোরা", "conj"] }),
 ];
-
-// Work out the (pretend) result of reading a passage — used by the result page and the reward
-function passageResult(p) {
-  const total = p.words.length;
-  const wrong = p.words.filter((w) => w.status === "wrong" || w.status === "skip").length;
-  const correct = total - wrong;                                  // hesitated / "teacher check" words still count as read
-  const accuracy = Math.round((correct / total) * 100);
-  const wcpm = Math.round(correct / (p.seconds / 60));
-  const stars = accuracy >= 95 ? 5 : accuracy >= 90 ? 4 : accuracy >= 85 ? 3 : accuracy >= 75 ? 2 : 1;
-  return { total, correct, accuracy, wcpm, stars, coins: 5 + stars * 5 };
-}
 
 // ---- Learning path (the "ladder") ----
 // "read" = a reading passage, "chest" = a reward chest

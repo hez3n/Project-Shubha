@@ -6,7 +6,7 @@ if (requireRole("student")) {
   const passageNo = Math.min(Math.max(+params.get("p") || 0, 0), PASSAGES.length - 1);
   const passage = PASSAGES[passageNo];
   const words = passage.words;
-  const result = passageResult(passage);              // WCPM, accuracy, stars, coins
+  const result = passage.result;                       // pre-written WCPM, accuracy, stars, coins
   const level = LEVELS[passage.level - 1];
 
   drawBondhu(document.getElementById("resultChar"), me.bondhu);
