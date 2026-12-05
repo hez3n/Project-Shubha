@@ -6,7 +6,7 @@
 
 *প্রতিটি শিশু পড়তে পারবে — Every child will be able to read.*
 
-[Live Mockup](#) · [Pitch Deck](#) · [Video Pitch](#)
+[Live Mockup](https://hez3n.github.io/Project-Shubha/) · [Pitch Deck](#) · [Video Pitch](#)
 
 ![Status](https://img.shields.io/badge/status-Round%201%20mockup-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -118,13 +118,15 @@ Shubha makes this indicator **measurable at classroom level**. Every assessment 
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-org>/shubha.git
-cd shubha
+git clone https://github.com/hez3n/Project-Shubha.git
+cd Project-Shubha
 
 # Setup instructions for the real product will be added as it is built
 ```
 
-**Run the static mockup** (plain HTML/CSS/JS, no install needed):
+**Live mockup:** https://hez3n.github.io/Project-Shubha/ (deployed with GitHub Pages from the `gh-pages` branch, which holds the contents of `mockup/`).
+
+**Run the static mockup locally** (plain HTML/CSS/JS, no install needed):
 
 ```bash
 cd mockup
