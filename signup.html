@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — নতুন শিক্ষার্থী</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-ribbon">🎨 ডেমো মকআপ — কোনো তথ্য সার্ভারে যায় না · <em>Static UI mockup</em></div>
+
+  <main class="signup">
+    <header class="signup-top">
+      <a class="btn btn-ghost btn-sm" href="index.html">← ফিরে যাই</a>
+      <a class="logo" href="index.html">শুভা<small>Shubha</small></a>
+      <div class="steps" id="steps"><i class="on"></i><i></i><i></i></div>
+    </header>
+
+    <!-- STEP 1: about me -->
+    <section class="step card" id="step1">
+      <h1>তোমার কথা বলো 👋</h1>
+      <p class="muted">তোমার শিক্ষক তোমাকে খুঁজে পাবেন।</p>
+      <form id="infoForm" class="form-grid">
+        <label>তোমার নাম
+          <input id="fName" required placeholder="যেমন: আরিফ">
+        </label>
+        <label>শ্রেণি
+          <select id="fGrade">
+            <option>১</option><option>২</option><option selected>৩</option><option>৪</option><option>৫</option>
+          </select>
+        </label>
+        <label>স্কুলের নাম
+          <input id="fSchool" placeholder="যেমন: শহীদ স্মৃতি সরকারি প্রাথমিক বিদ্যালয়">
+        </label>
+        <label>শিক্ষকের কোড
+          <input id="fCode" placeholder="যেমন: SHUBHA-3A" value="SHUBHA-3A">
+          <small class="muted">শিক্ষকের কাছ থেকে কোডটা নাও। এতে তুমি তাঁর ক্লাসে যোগ দেবে।</small>
+        </label>
+        <label>ইউজারনেম
+          <input id="fUser" placeholder="যেমন: arif3">
+        </label>
+        <label>পাসওয়ার্ড
+          <input type="password" id="fPass" placeholder="••••••">
+        </label>
+        <button class="btn btn-grass btn-block wide" type="submit">পরের ধাপ: বন্ধু বানাই ▶</button>
+      </form>
+    </section>
+
+    <!-- STEP 2: build my bondhu -->
+    <section class="step" id="step2" hidden>
+      <div class="builder">
+        <div class="builder-preview card">
+          <h2>তোমার বন্ধু 🐾</h2>
+          <div class="preview-stage" id="preview"></div>
+          <label class="center">বন্ধুর নাম দাও
+            <input id="bName" placeholder="যেমন: টাইগার" maxlength="14">
+          </label>
+          <p class="small muted center">🔒 কিছু জিনিস পড়ে কয়েন জিতলে খুলবে!</p>
+        </div>
+        <div class="builder-options card" id="customizer"></div>
+      </div>
+      <div class="row-btns">
+        <button class="btn btn-ghost" id="backTo1">◀ পেছনে</button>
+        <button class="btn btn-grass" id="toStep3">বন্ধু তৈরি! ▶</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: done -->
+    <section class="step card center" id="step3" hidden>
+      <div class="done-stage" id="doneStage"></div>
+      <h1 id="doneTitle">স্বাগতম!</h1>
+      <p class="lead" id="doneText"></p>
+      <a class="btn btn-big btn-grass" href="student.html" id="startBtn">🚀 শেখা শুরু করি</a>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/signup.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
