@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — গল্প পড়ি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-ribbon">🎨 ডেমো — কথা শোনা হচ্ছে না, এটা সাজানো অ্যানিমেশন · <em>Simulated: no real speech recognition in this mockup</em></div>
+
+  <main class="read-page">
+    <header class="read-top">
+      <a class="close-x" href="student.html" aria-label="বন্ধ করো">✕</a>
+      <div class="progress big"><i id="bar"></i></div>
+      <div class="timer" id="timer">০০:০০</div>
+    </header>
+
+    <div class="card passage-card">
+      <p class="story-title" id="storyTitle"></p>
+      <p class="hint" id="hint">নিচের বোতামে চাপ দাও, তারপর গল্পটা জোরে জোরে পড়ো।</p>
+      <p class="passage" id="passage"></p>
+    </div>
+
+    <section class="recorder">
+      <div class="listener">
+        <div class="listener-char" id="listener"></div>
+        <div class="bubble" id="say">আমি রেডি! পড়া শুরু করো 🎵</div>
+      </div>
+
+      <div class="wave" id="wave" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <button class="mic" id="mic" aria-label="রেকর্ড শুরু"><span class="mic-ring"></span><span id="micIcon">🎤</span></button>
+      <p class="mic-label" id="micLabel">চাপ দিয়ে শুরু করো</p>
+    </section>
+
+    <div class="overlay" id="analysing" hidden>
+      <div class="card overlay-card">
+        <div class="overlay-char" id="thinker"></div>
+        <h3>শুনে দেখছি…</h3>
+        <p class="muted">কোন শব্দ ঠিক হলো, কোনটা আবার অভ্যাস করব?</p>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/read.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

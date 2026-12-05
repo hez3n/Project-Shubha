@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — সাজঘর</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-ribbon">🎨 ডেমো মকআপ — নমুনা তথ্য · <em>Static UI mockup</em></div>
+
+  <div class="app">
+    <header class="topnav" id="topnav"></header>
+
+    <div class="app-main">
+      <div class="page-pad">
+        <h1>👕 সাজঘর</h1>
+        <p class="muted">পড়ে কয়েন জিতলে নতুন জিনিস কিনে বন্ধুকে সাজাও!</p>
+
+        <div class="builder">
+          <div class="builder-preview card sticky">
+            <div class="preview-stage" id="preview"></div>
+            <label class="center">বন্ধুর নাম
+              <input id="bName" maxlength="14">
+            </label>
+            <p class="coin-line">তোমার কয়েন: <b id="wCoins">০</b> 🪙</p>
+            <button class="btn btn-grass btn-block" id="saveBtn">✅ সেভ করো</button>
+          </div>
+          <div class="builder-options card" id="customizer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/wardrobe.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
