@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — আমার ফলাফল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-ribbon">🎨 ডেমো — নমুনা ফলাফল (আসল বিশ্লেষণ নয়) · <em>Sample result, not real analysis</em></div>
+
+  <main class="result-page">
+
+    <div class="card result-hero">
+      <div class="result-char bounce" id="resultChar"></div>
+      <div>
+        <p class="eyebrow" id="cheer">দারুণ পড়েছ!</p>
+        <h1>তুমি পেয়েছ <span class="rainbow" id="starsText">—</span></h1>
+        <div class="big-stars" id="stars"></div>
+        <div class="level-badge" id="levelBadge"></div>
+      </div>
+    </div>
+
+    <div class="reward card">
+      <div class="reward-coin">🪙</div>
+      <div><b class="reward-num" id="coinsText">+২০</b> কয়েন জিতেছ!<br><span class="small muted">বন্ধুকে সাজাতে সাজঘরে যাও।</span></div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric card m-sun"><div class="metric-num" id="mWcpm">—</div><div class="metric-lbl">প্রতি মিনিটে সঠিক শব্দ<small>WCPM</small></div></div>
+      <div class="metric card m-grass"><div class="metric-num" id="mAcc">—</div><div class="metric-lbl">ঠিক পড়া<small>Accuracy</small></div></div>
+      <div class="metric card m-sky"><div class="metric-num" id="mWords">—</div><div class="metric-lbl">শব্দ ঠিক হয়েছে</div></div>
+    </div>
+
+    <div class="card">
+      <h2 id="resTitle">🌈 তোমার গল্প — রঙে রঙে</h2>
+      <p class="muted small">যেকোনো শব্দে ট্যাপ করো, বন্ধু বলে দেবে কী হয়েছিল।</p>
+      <div class="legend">
+        <span><i class="sw ok"></i>ঠিক</span><span><i class="sw wrong"></i>ভুল</span>
+        <span><i class="sw skip"></i>বাদ পড়েছে</span><span><i class="sw hes"></i>থেমেছিলে</span>
+        <span><i class="sw check"></i>শিক্ষক দেখবেন</span>
+      </div>
+      <p class="passage result-passage" id="resultPassage"></p>
+      <div class="word-detail"><div class="wd-char" id="wdChar"></div><div id="wdBody"><b>👆 একটা রঙিন শব্দে ট্যাপ করো!</b></div></div>
+    </div>
+
+    <div class="card">
+      <h2>🔎 কোথায় একটু অভ্যাস দরকার?</h2>
+      <div class="err-list" id="errList"></div>
+    </div>
+
+    <div class="row-btns">
+      <button class="btn btn-big btn-grass" id="continueBtn">চালিয়ে যাই ▶</button>
+      <a class="btn btn-ghost" id="againBtn" href="read.html">🔁 আবার পড়ি</a>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
