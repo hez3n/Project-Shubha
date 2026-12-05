@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — শিক্ষার্থীর রিপোর্ট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher-body">
+  <div class="demo-ribbon">🎨 ডেমো মকআপ — নমুনা তথ্য · <em>Static UI mockup</em></div>
+
+  <header class="t-topbar">
+    <a class="logo" href="teacher.html">শুভা<small>Shubha</small></a>
+    <div class="t-user">🧑‍🏫 <b id="tName"></b>
+      <button class="link-btn" id="logoutBtn">↩ বের হই</button>
+    </div>
+  </header>
+
+  <main class="t-main">
+    <a class="btn btn-ghost btn-sm" href="teacher.html">← সব শিক্ষার্থী</a>
+
+    <!-- Student header -->
+    <section class="card report-head" id="head"></section>
+
+    <div class="t-grid">
+      <!-- Progress report -->
+      <section class="card" id="report">
+        <div class="table-head">
+          <h2>📈 অগ্রগতি রিপোর্ট</h2>
+          <button class="btn btn-sm btn-ghost" id="printBtn">🖨 প্রিন্ট / PDF</button>
+        </div>
+        <div id="reportBody"></div>
+      </section>
+
+      <div>
+        <!-- Feedback -->
+        <section class="card" id="feedback">
+          <h2>💬 মতামত পাঠাও</h2>
+          <p class="muted small">শিক্ষার্থীর হোমে এটা দেখা যাবে।</p>
+          <div class="chips" id="quickNotes"></div>
+          <textarea id="noteText" rows="3" placeholder="নিজের মতো করে লেখো…"></textarea>
+          <button class="btn btn-grass btn-block" id="sendNote">➤ পাঠাও</button>
+          <div id="noteLog"></div>
+        </section>
+
+        <!-- Gift credits -->
+        <section class="card" id="gift">
+          <h2>🎁 কয়েন উপহার দাও</h2>
+          <p class="muted small">ভালো অনুশীলনের জন্য পুরস্কার!</p>
+          <div class="chips" id="amounts"></div>
+          <input id="giftNote" placeholder="কেন? যেমন: টানা ৫ দিন পড়েছ!">
+          <button class="btn btn-sun btn-block" id="sendGift">🎁 কয়েন পাঠাও</button>
+          <div id="giftLog"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/teacher-student.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

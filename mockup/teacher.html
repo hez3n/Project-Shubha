@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>শুভা — শিক্ষকের ড্যাশবোর্ড</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher-body">
+  <div class="demo-ribbon">🎨 ডেমো মকআপ — নমুনা তথ্য · <em>Static UI mockup</em></div>
+
+  <header class="t-topbar">
+    <a class="logo" href="teacher.html">শুভা<small>Shubha</small></a>
+    <div class="t-user">🧑‍🏫 <b id="tName"></b>
+      <button class="link-btn" id="logoutBtn">↩ বের হই</button>
+    </div>
+  </header>
+
+  <main class="t-main">
+    <div class="t-head">
+      <div>
+        <p class="eyebrow">শিক্ষকের ড্যাশবোর্ড</p>
+        <h1 id="className"></h1>
+        <p class="muted" id="schoolName"></p>
+      </div>
+      <div class="join-card card">
+        <small>ক্লাসে যোগ দেওয়ার কোড</small>
+        <b id="joinCode"></b>
+        <small>শিক্ষার্থীরা সাইন-আপের সময় এই কোড দেবে</small>
+      </div>
+    </div>
+
+    <div class="t-kpis" id="kpis"></div>
+
+    <div class="card">
+      <div class="table-head">
+        <h2>👧👦 আমার শিক্ষার্থীরা <span class="muted" id="count"></span></h2>
+        <div class="chips" id="filters">
+          <button class="chip on" data-f="all">সবাই</button>
+          <button class="chip" data-f="help">সাহায্য দরকার</button>
+          <button class="chip" data-f="check">⚠ আমার দেখা দরকার</button>
+        </div>
+      </div>
+      <div class="student-grid" id="grid"></div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/bondhu.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
