@@ -148,15 +148,15 @@ const PASSAGES = [
 ];
 
 // ---- Learning path (the "ladder") ----
-// "read" = a reading passage, "chest" = a reward chest
-// Each unit is a place in a Bangladeshi village. "scene" is the decoration shown on its banner.
+// Each unit (chapter) is a place in a Bangladeshi village.
+// "theme" picks the animated scene drawn on its banner (see SCENES in student.js).
 // "read" = a passage to read aloud, "chest" = a reward pot.
 // The n-th "read" step on the whole ladder uses PASSAGES[n].
 const UNITS = [
-  { title: "পুকুরপাড়", sub: "ইউনিট ১ · সহজ গল্প", scene: "🪷🐸🦆", color: "#2FB67C", nodes: ["read", "read", "chest"] },
-  { title: "ধানক্ষেত", sub: "ইউনিট ২ · ছোট ছোট বাক্য", scene: "🌾🐦🌤️", color: "#E8A317", nodes: ["read", "read", "read", "chest"] },
-  { title: "নদীর ঘাট", sub: "ইউনিট ৩ · লম্বা বাক্য", scene: "⛵🐟🌊", color: "#2F9BE0", nodes: ["read", "read", "chest"] },
-  { title: "আমবাগান", sub: "ইউনিট ৪ · যুক্তবর্ণের গল্প", scene: "🥭🦜🌳", color: "#E8613C", nodes: ["read", "read", "read", "chest"] },
+  { title: "পুকুরপাড়", sub: "ইউনিট ১ · সহজ গল্প", theme: "pond", color: "#2FB67C", nodes: ["read", "read", "chest"] },
+  { title: "ধানক্ষেত", sub: "ইউনিট ২ · ছোট ছোট বাক্য", theme: "paddy", color: "#E8A317", nodes: ["read", "read", "read", "chest"] },
+  { title: "নদীর ঘাট", sub: "ইউনিট ৩ · লম্বা বাক্য", theme: "ghat", color: "#2F9BE0", nodes: ["read", "read", "chest"] },
+  { title: "আমবাগান", sub: "ইউনিট ৪ · যুক্তবর্ণের গল্প", theme: "mango", color: "#E8613C", nodes: ["read", "read", "read", "chest"] },
 ];
 
 // ---- Word of the day (a random one is shown each visit) ----

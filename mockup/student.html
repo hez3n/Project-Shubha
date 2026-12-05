@@ -8,8 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/village.css">
 </head>
 <body class="village">
+  <!-- drifting clouds and a bird in the sky (decoration only) -->
+  <div class="sky" aria-hidden="true"><span class="c1">☁️</span><span class="c2">☁️</span><span class="c3">☁️</span><span class="bird">🕊️</span></div>
   <div class="demo-ribbon">🎨 ডেমো মকআপ — নমুনা তথ্য · <em>Static UI mockup</em></div>
 
   <div class="app">
@@ -18,7 +21,7 @@
     <div class="app-main">
       <div class="learn-layout">
 
-        <!-- The learning ladder: a winding river through the village -->
+        <!-- The learning ladder: a village footpath through four chapters -->
         <section class="path-col" id="pathCol" aria-label="শেখার পথ"></section>
 
         <!-- Right side widgets -->
@@ -28,7 +31,7 @@
 
           <div class="card widget word-card kantha">
             <p class="eyebrow">✨ আজকের নতুন শব্দ</p>
-            <div class="word-big" id="wordBig">—</div>
+            <div class="word-big" id="wordBig" role="button" tabindex="0" title="চাপ দাও, ভাগে ভাগে দেখো">—</div>
             <p class="word-parts" id="wordParts"></p>
             <p class="word-meaning" id="wordMeaning"></p>
             <p class="word-example" id="wordExample"></p>
